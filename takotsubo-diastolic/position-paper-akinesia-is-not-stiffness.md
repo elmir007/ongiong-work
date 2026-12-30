@@ -2,13 +2,13 @@
 
 ## The diastolic cost of regional contractile failure reconsidered
 
-**Viewpoint — draft v0.1**
+**Viewpoint — draft v0.2**
 
 *Target: European Heart Journal (Viewpoint) or European Journal of Heart Failure. See note on length at the end.*
 
 ---
 
-**Key message.** Regional akinesia is a systolic phenomenon. It affects diastolic pressure only through the volume at which the ventricle is made to operate, not through any term in the passive pressure–volume relation. The diastolic penalty of myocardial infarction is paid for by necrosis and its tissue sequelae, not by the loss of shortening — and that distinction has therapeutic consequences.
+**Key message.** Regional akinesia is a systolic phenomenon. It affects diastolic pressure only through the volume at which the ventricle is made to operate, not through any term in the passive pressure–volume relation. The diastolic penalty of myocardial infarction is paid for by necrosis and its tissue sequelae — not by the loss of shortening, and not by myocardial injury as such. Stunned myocardium is injured myocardium; the argument here is that injury short of necrosis is diastolically cheap, which is a stronger and more surprising claim than the one usually made for Takotsubo syndrome.
 
 ---
 
@@ -48,13 +48,29 @@ and the position and slope of that pressure–volume relation are set by myocyte
 
 **Akinesia appears in none of these terms.** It enters only indirectly, through end-systolic and hence end-diastolic volume — that is, through *where on the curve* the ventricle sits, not through *where the curve is*. This is the thesis in a sentence, and once stated it is close to self-evident; the clinical literature has nonetheless proceeded for decades as though akinetic extent were itself a measure of diastolic burden.
 
-## Why stunned myocardium can be akinetic and soft
+## Two kinds of stunning, and why conflating them is a mistake
 
-Several mechanisms plausibly separate the two. We grade our confidence explicitly.
+Before proposing mechanisms, a distinction must be drawn that the Takotsubo literature routinely elides. There are two quite different states both called stunning.
+
+**Catecholamine stunning** — the Takotsubo apex — occurs in myocardium with patent epicardial arteries that has not been ischaemic in the supply sense. It is ATP-replete, and arises from receptor-level signalling: epinephrine, but not norepinephrine, produces reversible apical depression through β₂-adrenoceptor coupling to inhibitory G protein along an apical-to-basal receptor gradient, abolished by pertussis toxin.¹⁰
+
+**Ischaemia–reperfusion stunning** — the salvaged peri-infarct zone, and the akinetic-but-perfused territory of the "Takotsubo effect" — is a different animal. This myocardium **is damaged**. It has sustained a reactive oxygen species burst, calcium overload and interstitial oedema, and its contractile apparatus is proteolytically altered: troponin I is partially and selectively degraded by calpain in stunned myocardium, yielding a characteristic 26 kD fragment, and preventing that degradation with low-calcium, low-pH reperfusion prevents the contractile dysfunction itself.¹⁵ Stunning is not a benign functional pause; it is a molecular lesion.
+
+This matters because the two most-cited pieces of evidence for our thesis come from *different* states. The Takotsubo comparison rests on catecholamine stunning; the "Takotsubo effect" natural experiment⁶,⁷ rests on ischaemia–reperfusion stunning. A mechanism invoked for one does not transfer to the other.
+
+It also matters because it strengthens rather than weakens the argument. The observation that genuinely injured, oedematous, troponin-I-proteolysed, post-reperfusion myocardium adds nothing to filling pressure⁶,⁷ is a more demanding result than any observation about the pristine Takotsubo apex. **The claim is therefore not that undamaged akinetic myocardium is diastolically free. It is that injury short of necrosis is diastolically cheap, and that the threshold at which diastolic cost appears is the threshold of necrosis and its tissue sequelae — not the threshold of injury, and not the loss of contraction.**
+
+## Why injured myocardium can be akinetic without being stiff
+
+Several mechanisms plausibly separate contractile failure from passive stiffness. We grade our confidence explicitly, and note where a mechanism applies to only one of the two forms of stunning.
 
 **Energetics and crossbridge state (established principle, inferred application).** Akinesia in TTS arises from excitation–contraction uncoupling in myocardium with patent epicardial arteries. Epinephrine, but not norepinephrine, produces reversible apical depression through β₂-adrenoceptor coupling to inhibitory G protein, with an apical-to-basal β₂-receptor gradient explaining the regional distribution; pertussis toxin abolishes it.¹⁰ This is akinesia in an ATP-replete cell. Akinesia in infarction is the consequence of energy failure, and ATP depletion produces rigor crossbridges — tissue that is stiff precisely *because* it cannot relax. Failing to shorten and failing to let go are different states with opposite diastolic consequences, and we suggest this distinction, rather than akinetic extent, is the primary determinant.
 
-**Phosphorylation-dependent passive stiffness (established mechanism, speculative application).** Titin stiffness is set by competing phosphorylation: protein kinase A and cGMP-dependent protein kinase phosphorylate the N2-B unique sequence and *decrease* passive tension, while protein kinase C phosphorylates the PEVK domain and *increases* it. In failing human myocardium, N2-Bus hypophosphorylation at Ser4185, Ser4010 and Ser4099 combines with PEVK hyperphosphorylation at Ser11878 to raise passive tension.¹¹ The catecholamine surge that paralyses the TTS apex is simultaneously a maximal stimulus to PKA — phospholamban at Ser16, troponin I at Ser23/24, and titin N2-Bus — and the striking natriuretic peptide output adds a particulate guanylyl cyclase–cGMP–PKG signal acting on the same titin sites. We hypothesise that the insult actively softens the tissue while immobilising it. This is speculation. It has not been tested in TTS myocardium, and the opportunity to do so is limited by the rarity of endomyocardial biopsy in a self-resolving disease; animal models are the realistic route.
+**Desensitisation is diastolically favourable (established mechanism, inferred consequence).** The calpain-mediated troponin I proteolysis that characterises ischaemia–reperfusion stunning reduces myofilament calcium responsiveness.¹⁵ That is a systolic lesion — but a desensitised myofilament engages fewer crossbridges at any diastolic calcium concentration, so the same molecular damage that abolishes shortening should, if anything, reduce diastolic tone. We suggest this is why post-reperfusion stunned myocardium can be both demonstrably injured and diastolically silent. It is the clearest available example of the paper's general point: damage and stiffness are not the same axis, and a lesion can be severe in one and absent in the other.
+
+**Phosphorylation-dependent passive stiffness (established mechanism, speculative application; applies chiefly to catecholamine stunning).** Titin stiffness is set by competing phosphorylation: protein kinase A and cGMP-dependent protein kinase phosphorylate the N2-B unique sequence and *decrease* passive tension, while protein kinase C phosphorylates the PEVK domain and *increases* it. In failing human myocardium, N2-Bus hypophosphorylation at Ser4185, Ser4010 and Ser4099 combines with PEVK hyperphosphorylation at Ser11878 to raise passive tension.¹¹ The catecholamine surge that paralyses the TTS apex is simultaneously a maximal stimulus to PKA — phospholamban at Ser16, troponin I at Ser23/24, and titin N2-Bus — and the striking natriuretic peptide output adds a particulate guanylyl cyclase–cGMP–PKG signal acting on the same titin sites. We hypothesise that the insult actively softens the tissue while immobilising it. This is speculation. It has not been tested in TTS myocardium, and the opportunity to do so is limited by the rarity of endomyocardial biopsy in a self-resolving disease; animal models are the realistic route.
+
+**The strongest mechanistic objection, which we cannot presently resolve.** If oxidative stress stiffened titin, ischaemia–reperfusion stunning should be stiff, and our reading of the "Takotsubo effect" data would need another explanation. Oxidative modification of titin is real: disulfide bonding and S-glutathionylation of the elastic domains alter passive tension,¹⁷ and immunoglobulin domains in the distal spring region are oxidised in vivo by unfolded domain oxidation. Critically, however, that modification modulates human cardiomyocyte passive force **bidirectionally** according to oxidation type, and also enhances titin phosphorylation.¹⁶ The net direction in post-reperfusion stunned myocardium is therefore unknown, and asserting either sign would outrun the evidence. This is the single most important open question for the thesis, and it is tractable: it requires titin oxidation state and passive tension measured in the salvaged zone of a reperfused infarct, which is an animal experiment, not a clinical one.
 
 **Absent necrosis-associated stiffeners (established).** Reperfused infarction is characterised by contraction-band necrosis, interstitial haemorrhage and dense inflammatory infiltration, and intramyocardial haemorrhage is specifically implicated in increased myocardial stiffness, propensity to rupture and delayed healing.¹² TTS shows T2 oedema without necrosis, without extravasated blood, and without microvascular obstruction. Interstitial oedema alone is a considerably weaker stiffener than oedema plus haemorrhage plus matrix disruption.
 
@@ -104,11 +120,13 @@ A position worth publishing should specify its own failure conditions. Five pred
 4. Pericardiectomy will narrow the TTS–infarction LVEDP gap in the paired rodent models if external constraint is a major term.
 5. The observation that apical TTS is stiffer than the midventricular variant³ — presently the strongest evidence against us — will be explained by regional oedema and extracellular volume rather than by akinetic mass, once both are measured in the same patients.
 
+6. Titin in the salvaged peri-infarct zone will not be net-stiffened by oxidation. If passive tension in that zone proves to be elevated by oxidative titin modification, the diastolic silence of the "Takotsubo effect" requires a different explanation than the one offered here.
+
 Prediction 5 deserves emphasis. It is the most direct extant challenge to this argument, it is consistent with a straightforward akinetic-mass explanation, and we do not currently have the data to exclude that reading. We note also that the stiffness comparison in that report contains an apparent transcription error in the published abstract, and the full dataset should be examined before either side rests weight on it.
 
 ## Conclusion
 
-Akinesia is a systolic phenomenon. Its diastolic consequence is mediated entirely by the volume at which the ventricle is made to operate, and not by any property of the passive pressure–volume relation. The stiffness that accompanies myocardial infarction is contributed by rigor, oedema, extravasated blood, border-zone tethering and pericardial constraint — all consequences of necrosis, none a consequence of failing to shorten. Takotsubo syndrome does not demonstrate this by having normal filling pressures, because it does not have them. It demonstrates it by having filling pressures lower than its contractile failure predicts, and by locating the difference in tissue that is paralysed but intact. Read this way, the central haemodynamics of Takotsubo syndrome is not a paradox requiring explanation but a specification requiring a mechanism — and, if the mechanism can be identified, a target.
+Akinesia is a systolic phenomenon. Its diastolic consequence is mediated entirely by the volume at which the ventricle is made to operate, and not by any property of the passive pressure–volume relation. The stiffness that accompanies myocardial infarction is contributed by rigor, oedema, extravasated blood, border-zone tethering and pericardial constraint — all consequences of necrosis, none a consequence of failing to shorten. Takotsubo syndrome does not demonstrate this by having normal filling pressures, because it does not have them. It demonstrates it by having filling pressures lower than its contractile failure predicts. And the sharper demonstration comes from infarction itself: myocardium that has been ischaemic, reperfused, oxidatively stressed, oedematous and proteolytically injured — but not killed — appears to add nothing to filling pressure at all. The relevant threshold is necrosis, not injury, and certainly not akinesia. Read this way, the central haemodynamics of Takotsubo syndrome is not a paradox requiring explanation but a specification requiring a mechanism — and, if the mechanism can be identified, a target.
 
 ---
 
@@ -128,5 +146,10 @@ Akinesia is a systolic phenomenon. Its diastolic consequence is mediated entirel
 12. Basso C, Rizzo S, Thiene G. The metamorphosis of myocardial infarction following coronary recanalization. *Cardiovasc Pathol*. 2010;19(1):22-8. https://doi.org/10.1016/j.carpath.2009.06.010
 13. Curran J, Burkhoff D, Kloner RA. Beyond reperfusion: acute ventricular unloading and cardioprotection during myocardial infarction. *J Cardiovasc Transl Res*. 2019;12(2):95-106. https://doi.org/10.1007/s12265-019-9863-z
 14. Forzano I, Mone P, Mottola G, et al. Efficacy of the new inotropic agent istaroxime in acute heart failure. *J Clin Med*. 2022;11(24):7503. https://doi.org/10.3390/jcm11247503
+15. Gao WD, Atar D, Liu Y, Perez NG, Murphy AM, Marban E. Role of troponin I proteolysis in the pathogenesis of stunned myocardium. *Circ Res*. 1997;80(3):393-9. PMID: 9048660. (No DOI is registered for this record.)
+16. Loescher CM, Breitkreuz M, Li Y, et al. Regulation of titin-based cardiac stiffness by unfolded domain oxidation (UnDOx). *Proc Natl Acad Sci U S A*. 2020;117(39):24545-56. https://doi.org/10.1073/pnas.2004900117
+17. LeWinter MM, Granzier HL. Cardiac titin and heart disease. *J Cardiovasc Pharmacol*. 2014;63(3):207-12. https://doi.org/10.1097/FJC.0000000000000007
+
+*Reference numbering follows the v0.1 order; references 15–17 were added in v0.2 and require renumbering to order of appearance on final assembly.*
 
 *All references retrieved and verified via PubMed. No reference, quotation, numerical result or identifier in this draft is unverified; every figure quoted is taken from the abstract or reported results of the cited paper.*

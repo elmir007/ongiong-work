@@ -2,7 +2,7 @@
 
 ## The diastolic cost of stunned versus necrotic myocardium in acute anterior ST-elevation myocardial infarction
 
-**Protocol synopsis, version 0.1 (draft for investigator review)**
+**Protocol synopsis, version 0.2 (draft for investigator review)**
 
 ---
 
@@ -14,7 +14,7 @@ This generates a single testable proposition: **loss of shortening contributes l
 
 ## 2. Objective
 
-**Primary.** Estimate the difference in marginal effect on 24-hour pulmonary capillary wedge pressure between necrotic and stunned myocardial mass in first anterior STEMI treated by primary PCI.
+**Primary.** Estimate the difference in marginal effect on 24-hour pulmonary capillary wedge pressure between necrotic and salvaged-but-ischaemia-reperfusion-injured myocardial mass in first anterior STEMI treated by primary PCI.
 
 **Secondary.** Determine whether intramyocardial haemorrhage, microvascular obstruction and extracellular volume — rather than akinetic mass — account for diastolic stiffness; and whether left atrial reservoir strain tracks invasive filling pressure in infarction as tightly as it does in takotsubo.
 
@@ -28,7 +28,7 @@ Prospective, single-centre, observational mechanistic cohort with protocol-manda
 
 **Exclusion.** Prior myocardial infarction or CABG; moderate or greater valvular disease; atrial fibrillation at enrolment (prespecified exploratory cohort instead, since the atrial booster contribution to LVEDP differs); mechanical circulatory support in situ at the time of the 24-hour measurement; eGFR < 30 mL/min/1.73 m²; contraindication to CMR.
 
-**Target enrolment.** n = 150 with complete paired data (see Section 8). Anticipated screening-to-enrolment ratio and annual anterior STEMI volume at Sahlgrenska to be inserted from local SCAAR data — *placeholder, not estimated here*.
+**Target enrolment.** n = 200 with complete paired data (see Section 8). Anticipated screening-to-enrolment ratio and annual anterior STEMI volume at Sahlgrenska to be inserted from local SCAAR data — *placeholder, not estimated here*.
 
 ## 5. The central design decision: temporal alignment
 
@@ -48,13 +48,18 @@ Measuring the mass partition days after the haemodynamics would import a measure
 
 Segmental mass from cine CMR with manual contouring; AHA 16-segment model excluding the true apex.
 
-- **M_nec** = late gadolinium enhancement mass (g), FWHM threshold prespecified; 5-SD as sensitivity
-- **M_stun** = mass of myocardium with wall-motion abnormality (akinesia or dyskinesia) and no LGE (g)
-- **M_normal** = total LV mass − M_nec − M_stun
+**Stunned myocardium is not undamaged myocardium.** Akinetic, LGE-negative tissue downstream of a reperfused occlusion has sustained a reactive oxygen species burst, calcium overload, interstitial oedema and calpain-mediated troponin I proteolysis. Treating "LGE-negative" as "intact" would therefore misspecify the exposure. The partition is accordingly three-way, not binary:
 
-Because the three sum to total LV mass, **they cannot all enter a model with an intercept.** The primary model includes M_nec, M_stun and total LV mass, with M_normal as the omitted reference. Each coefficient is therefore read as *the change in PCWP per 10 g of normal myocardium converted to that compartment*, and the primary contrast is the change per 10 g converted from stunned to necrotic.
+- **M_nec** = late gadolinium enhancement mass (g); FWHM threshold prespecified, 5-SD as sensitivity
+- **M_inj** = dysfunctional, LGE-negative mass lying **within** the T2-defined area at risk (g) — salvaged but ischaemia–reperfusion injured
+- **M_teth** = dysfunctional, LGE-negative mass lying **outside** the area at risk (g) — tethered or remotely dysfunctional, not ischaemically injured
+- **M_normal** = total LV mass − (M_nec + M_inj + M_teth), the omitted reference
 
-Area at risk (T2/T2-STIR mass) is **deliberately not adjusted for**: it is approximately M_nec + M_stun by construction and would induce near-perfect collinearity. Including both compartments already conditions on their sum.
+Because these sum to total LV mass, they cannot all enter a model with an intercept. The primary model includes M_nec, M_inj, M_teth and total LV mass, with M_normal omitted. Each coefficient reads as *the change in PCWP per 10 g of normal myocardium converted to that compartment*.
+
+Note that area at risk is now **used rather than discarded**: it is the boundary that separates M_inj from M_teth. It is still not entered as a separate covariate, because AAR = M_nec + M_inj by construction and the partition already encodes it.
+
+Extracellular volume within each dysfunctional compartment, and T2*-defined intramyocardial haemorrhage, enter as continuous covariates — they are the candidate mediators through which necrosis is hypothesised to exert its diastolic cost.
 
 ## 7. Estimand (ICH E9(R1) attributes)
 
@@ -62,33 +67,40 @@ Area at risk (T2/T2-STIR mass) is **deliberately not adjusted for**: it is appro
 |---|---|
 | Population | First anterior STEMI, TIMI 3 after primary PCI, surviving to 24 h with evaluable paired CMR and PCWP |
 | Variable | Mean PCWP (mmHg) at 24 h, end-expiration, mean of three respiratory cycles, transducer at mid-axillary line |
-| Exposure contrast | +10 g necrotic versus +10 g stunned myocardium, total LV mass held constant |
+| Exposure contrast | **Primary:** +10 g necrotic versus +10 g salvaged-but-injured myocardium (M_nec − M_inj), total LV mass held constant. **Secondary:** M_inj − M_teth, and the test for a monotone gradient β_nec > β_inj > β_teth |
 | Intercurrent events | Loop diuretic or vasodilator administration — **treatment policy** (retained, cumulative dose as covariate), with a hypothetical "no diuretic" strategy as sensitivity. MCS initiation — excluded from the primary analysis set with Manski-type bounds. Death before 24 h — principal stratum, bounded. Re-infarction or stent thrombosis — treatment policy. New AF — covariate |
-| Summary measure | β_nec − β_stun, mmHg per 10 g, with 95% CI and posterior probability |
+| Summary measure | β_nec − β_inj, mmHg per 10 g, with 95% CI and posterior probability |
 
 Note that PCWP, not LVEDP, is the primary variable. LVEDP is a post-A point pressure inflated by the atrial booster pump; mean PCWP is the quantity that governs pulmonary congestion and is the correct target for any emulation strategy. LVEDP and pre-A pressure are co-secondary.
 
 ## 8. Precision
 
-Framed as precision on β_nec − β_stun, not as null-hypothesis power. Assumptions, all requiring replacement by pilot estimates:
+Framed as precision on the primary contrast, not as null-hypothesis power. Assumptions, all requiring replacement by pilot estimates:
 
-- Residual SD of PCWP after covariate adjustment, σ = 5 mmHg
-- SD(M_nec) = 20 g; SD(M_stun) = 15 g
-- Partial correlation r between the two compartments after adjustment: unknown sign
+- Residual SD of PCWP after covariate adjustment, sigma = 5 mmHg
+- SD(M_nec) = 20 g; SD(M_inj) = 15 g; SD(M_teth) = 8 g; SD(total LV mass) = 25 g
 
-With SE(β_nec − β_stun)² = σ²/[n(1−r²)] × [1/s_nec² + 1/s_stun² + 2r/(s_nec·s_stun)]:
+Standard errors computed from sigma squared times the inverse regressor covariance matrix, under three correlation structures (values are 95% CI half-widths, mmHg per 10 g):
 
-| Partial correlation r | SE β_nec | SE β_stun | SE of difference | 95% CI half-width |
+| Scenario | n | nec − inj | inj − teth | nec − teth |
 |---|---|---|---|---|
-| −0.6 (compartments compete within a fixed risk region) | 0.26 | 0.34 | 0.28 | 0.54 |
-| −0.3 | 0.21 | 0.29 | 0.30 | 0.59 |
-| 0 | 0.20 | 0.27 | 0.34 | 0.67 |
-| +0.3 | 0.21 | 0.29 | 0.41 | 0.79 |
-| +0.6 (both scale with territory) | 0.26 | 0.34 | 0.53 | 1.05 |
+| Moderate positive correlation (nec–inj +0.3) | 150 | 0.79 | 1.36 | 1.34 |
+| | 200 | 0.69 | 1.18 | 1.16 |
+| | 250 | 0.62 | 1.05 | 1.04 |
+| Strong positive correlation (nec–inj +0.6) | 150 | 1.05 | 1.44 | 1.47 |
+| | 200 | 0.91 | 1.25 | 1.28 |
+| | 250 | 0.82 | 1.12 | 1.14 |
+| Competing compartments (nec–inj −0.3) | 150 | 0.60 | 1.93 | 1.81 |
+| | 200 | 0.52 | 1.67 | 1.57 |
+| | 250 | 0.46 | 1.49 | 1.41 |
 
-All values in mmHg per 10 g.
+**Two consequences follow, and they constrain the design.**
 
-n = 150 therefore yields a 95% CI half-width between roughly 0.5 and 1.1 mmHg per 10 g even under adverse collinearity — adequate against the decision thresholds in Section 10. Enriching recruitment across the full range of perfusion–contraction mismatch improves precision and should be monitored prospectively.
+First, the primary contrast (necrotic versus salvaged-but-injured) is adequately estimated: 95% CI half-width 0.5 to 1.1 mmHg per 10 g across all scenarios at n = 150–200. This is the contrast that matters most, and the three-way partition does not compromise it.
+
+Second, the injured-versus-tethered contrast is **poorly estimated at any feasible sample size** — half-width 1.1 to 1.9 mmHg per 10 g — because the tethered compartment is both small and of low variance. It is therefore demoted to a secondary, explicitly underpowered comparison, and no conclusion will be drawn from it in isolation. Reporting it as primary would be an overclaim.
+
+**n = 200 is recommended** rather than 150: it buys the primary contrast under the adverse correlation scenario at modest additional cost, and partially rescues the gradient test.
 
 ## 9. Confounding, mediation and the DAG
 
@@ -104,12 +116,13 @@ A DAG should be drafted before analysis and published with the protocol. Its two
 
 ## 10. Analysis
 
-**Frequentist primary.** Multivariable linear regression of 24-hour PCWP on M_nec, M_stun, total LV mass and prespecified covariates. Report β_nec, β_stun and β_nec − β_stun in mmHg per 10 g with 95% CIs. Report VIF; penalised (ridge) estimation as a prespecified collinearity sensitivity analysis. Restricted cubic splines on both compartments, and a test for M_nec × M_stun interaction — is stunned myocardium cheap only when necrosis is small?
+**Frequentist primary.** Multivariable linear regression of 24-hour PCWP on M_nec, M_inj, M_teth, total LV mass and prespecified covariates. Report each coefficient and the contrast β_nec − β_inj in mmHg per 10 g with 95% CIs. Report VIF; penalised (ridge) estimation as a prespecified collinearity sensitivity analysis. Restricted cubic splines on each compartment, and a test for M_nec × M_inj interaction — is injured myocardium cheap only when necrosis is small?
 
 **Bayesian co-primary.** Weakly informative priors, β ~ Normal(0, 1.5²) mmHg per 10 g, spanning the physiologically plausible range. Report:
 
-- P(β_nec − β_stun > 1.0 mmHg per 10 g) — necrosis is materially more expensive than stunning
-- P(β_stun < 0.5 mmHg per 10 g) — stunned myocardium is haemodynamically cheap, i.e. a 50 g stunned territory adds under 2.5 mmHg
+- P(β_nec − β_inj > 1.0 mmHg per 10 g) — necrosis is materially more expensive than salvaged-but-injured myocardium
+- P(β_inj < 0.5 mmHg per 10 g) — injured but non-necrotic myocardium is haemodynamically cheap, i.e. a 50 g salvaged territory adds under 2.5 mmHg
+- P(β_nec > β_inj > β_teth) — the monotone gradient, reported as exploratory
 - Full posterior for both coefficients, with prior predictive and posterior predictive checks
 
 Thresholds are proposed, not established, and should be fixed by the investigator group before the first patient. The 0.5 mmHg per 10 g threshold is anchored on roughly 3 mmHg being the smallest difference in mean PCWP plausibly perceptible as a difference in congestion.
@@ -120,7 +133,9 @@ Thresholds are proposed, not established, and should be fixed by the investigato
 
 ## 11. Falsification and the stopping rule
 
-The programme rests on β_stun being small. **If the posterior probability that β_nec − β_stun exceeds 1.0 mmHg per 10 g is below 0.5, the "akinesia is not stiffness" hypothesis is not supported and the downstream pressure–volume loop comparison (Study B) and any pharmacological emulation trial should not be funded.** Writing this down before enrolment is the point.
+The programme rests on the diastolic cost of dysfunctional myocardium scaling with necrosis rather than with dysfunction. **If the posterior probability that β_nec − β_inj exceeds 1.0 mmHg per 10 g is below 0.5, the "akinesia is not stiffness" hypothesis is not supported, and the downstream pressure–volume loop comparison (Study B) and any pharmacological emulation trial should not be funded.** Writing this down before enrolment is the point.
+
+A secondary, weaker prediction is a monotone gradient β_nec > β_inj > β_teth. Confirming it would show that diastolic cost tracks the severity of tissue injury continuously rather than switching on at the threshold of necrosis. Given the precision limits in Section 8, this is framed as hypothesis-generating and will not be used to support or reject the primary thesis.
 
 ## 12. Secondary and exploratory analyses
 
